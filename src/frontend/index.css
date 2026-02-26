@@ -1,0 +1,287 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --radius: 0rem;
+
+    /* Whitelist.net — Terminal aesthetic */
+    /* Off-white paper: #f0efe8 → oklch(0.955 0.007 90) */
+    --background: 0.955 0.007 90;
+    /* Near-black text: #111111 → oklch(0.145 0 0) */
+    --foreground: 0.145 0 0;
+
+    /* Card: slightly warmer off-white */
+    --card: 0.96 0.005 90;
+    --card-foreground: 0.145 0 0;
+
+    --popover: 0.06 0 0;
+    --popover-foreground: 0.92 0.15 145;
+
+    /* Matrix green primary: #00ff41 → oklch(0.87 0.28 145) */
+    --primary: 0.87 0.28 145;
+    --primary-foreground: 0.06 0 0;
+
+    /* Dark secondary: #0a0a0a → oklch(0.09 0 0) */
+    --secondary: 0.09 0 0;
+    --secondary-foreground: 0.87 0.28 145;
+
+    --muted: 0.91 0.004 90;
+    --muted-foreground: 0.45 0 0;
+
+    /* Accent green */
+    --accent: 0.87 0.28 145;
+    --accent-foreground: 0.06 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Green border */
+    --border: 0.87 0.28 145;
+    --input: 0.87 0.28 145;
+    --ring: 0.87 0.28 145;
+
+    --chart-1: 0.87 0.28 145;
+    --chart-2: 0.75 0.22 145;
+    --chart-3: 0.6 0.18 145;
+    --chart-4: 0.45 0.14 145;
+    --chart-5: 0.3 0.1 145;
+
+    --sidebar: 0.09 0 0;
+    --sidebar-foreground: 0.87 0.28 145;
+    --sidebar-primary: 0.87 0.28 145;
+    --sidebar-primary-foreground: 0.06 0 0;
+    --sidebar-accent: 0.15 0 0;
+    --sidebar-accent-foreground: 0.87 0.28 145;
+    --sidebar-border: 0.87 0.28 145;
+    --sidebar-ring: 0.87 0.28 145;
+
+    /* Custom tokens */
+    --green: oklch(0.87 0.28 145);
+    --green-hover: oklch(0.78 0.25 145);
+    --green-dim: oklch(0.87 0.28 145 / 0.15);
+    --green-glow: 0 0 8px oklch(0.87 0.28 145 / 0.6);
+    --paper: oklch(0.955 0.007 90);
+    --ink: oklch(0.145 0 0);
+    --ink-muted: oklch(0.45 0 0);
+    --terminal-dark: oklch(0.06 0 0);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
+    background-color: var(--paper);
+  }
+}
+
+@layer components {
+  /* Terminal-style button */
+  .btn-terminal {
+    font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    background: var(--terminal-dark);
+    color: var(--green);
+    border: 1px solid var(--green);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
+  }
+  .btn-terminal:hover {
+    background: var(--green);
+    color: var(--terminal-dark);
+    box-shadow: var(--green-glow);
+  }
+  .btn-terminal:focus-visible {
+    outline: none;
+    box-shadow: var(--green-glow);
+  }
+  .btn-terminal:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .btn-terminal:disabled:hover {
+    background: var(--terminal-dark);
+    color: var(--green);
+    box-shadow: none;
+  }
+
+  /* Terminal input */
+  .input-terminal {
+    font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
+    font-size: 0.85rem;
+    background: oklch(0.96 0.005 90);
+    color: oklch(0.145 0 0);
+    border: 1px solid var(--green);
+    padding: 0.4rem 0.6rem;
+    width: 100%;
+    outline: none;
+    transition: box-shadow 0.15s ease;
+  }
+  .input-terminal:focus {
+    box-shadow: var(--green-glow);
+  }
+  .input-terminal::placeholder {
+    color: oklch(0.6 0 0);
+    opacity: 1;
+  }
+
+  /* Textarea terminal */
+  .textarea-terminal {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 0.85rem;
+    background: oklch(0.96 0.005 90);
+    color: oklch(0.145 0 0);
+    border: 1px solid var(--green);
+    padding: 0.5rem 0.6rem;
+    width: 100%;
+    outline: none;
+    resize: vertical;
+    min-height: 6rem;
+    transition: box-shadow 0.15s ease;
+  }
+  .textarea-terminal:focus {
+    box-shadow: var(--green-glow);
+  }
+  .textarea-terminal::placeholder {
+    color: oklch(0.6 0 0);
+    opacity: 1;
+  }
+
+  /* Post card */
+  .post-card {
+    background: oklch(0.97 0.004 90);
+    border: 1px solid oklch(0.87 0.28 145 / 0.4);
+    border-left: 3px solid var(--green);
+    padding: 1rem 1.25rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .post-card:hover {
+    border-left-color: var(--green);
+    border-color: var(--green);
+    box-shadow: var(--green-glow);
+  }
+
+  /* Reply item */
+  .reply-item {
+    background: oklch(0.965 0.005 90);
+    border: 1px solid oklch(0.87 0.28 145 / 0.25);
+    border-left: 2px solid oklch(0.87 0.28 145 / 0.5);
+    padding: 0.75rem 1rem;
+    margin-left: 1.5rem;
+  }
+
+  /* Green text utility */
+  .text-green {
+    color: var(--green);
+  }
+
+  /* Muted gray text */
+  .text-muted-ink {
+    color: var(--ink-muted);
+  }
+
+  /* Blinking cursor */
+  .cursor-blink::after {
+    content: '█';
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+    font-size: 0.9em;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Scanline effect overlay */
+  .scanlines {
+    position: relative;
+  }
+  .scanlines::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      oklch(0 0 0 / 0.015) 2px,
+      oklch(0 0 0 / 0.015) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Post number tag */
+  .post-num {
+    font-family: 'Share Tech Mono', 'Courier New', Courier, monospace;
+    color: var(--green);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: oklch(0 0 0 / 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    backdrop-filter: blur(2px);
+  }
+
+  .modal-box {
+    background: oklch(0.06 0 0);
+    border: 1px solid var(--green);
+    box-shadow: 0 0 30px oklch(0.87 0.28 145 / 0.3);
+    padding: 2rem;
+    width: min(420px, calc(100vw - 2rem));
+    position: relative;
+  }
+
+  /* Form section */
+  .form-section {
+    background: oklch(0.945 0.006 90);
+    border: 1px solid oklch(0.87 0.28 145 / 0.5);
+    border-top: 2px solid var(--green);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Error text */
+  .text-error {
+    color: oklch(0.65 0.22 27);
+    font-size: 0.75rem;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  /* Section divider */
+  .divider-green {
+    border: none;
+    border-top: 1px solid oklch(0.87 0.28 145 / 0.3);
+    margin: 1rem 0;
+  }
+
+  /* Loading state */
+  .loading-text {
+    color: var(--green);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    animation: pulse-green 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse-green {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+}
